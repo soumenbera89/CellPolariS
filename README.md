@@ -18,10 +18,23 @@
 </div>
 
 ---
-
 ## Overview
 
-**CellPolariS** measures **cell polarity** — how unevenly a protein or fluorescence signal is distributed within a cell — directly from microscopy images, with no programming required. It answers questions such as: *Is my protein of interest polarized or evenly distributed? How strong is the polarity? Does it change over time? Do my cells fall into distinct polarity sub-populations?*
+**CellPolariS** is an image-analysis tool for the quantitative analysis of cell
+polarity in fixed and living cells at scale — with no programming required.
+
+What makes CellPolariS distinctive:
+
+- **More sensitive and reliable** than existing methods, validated by
+  systematic head-to-head comparison.
+- **Works across complex, varied morphologies**, including neurons and
+  natural killer cells.
+- **Massive throughput** — analysis of several hundred thousand cells, a
+  ~1000× increase over existing tools.
+- **A novel polarity approach** that, for the first time, quantitatively
+  detects cells with one, two, or more poles.
+- **Polarity dynamics over time** — the first tool able to quantify cell
+  polarity dynamics in single cells across time-lapse data.
 
 A single, unified workflow handles two experiment types:
 
@@ -253,14 +266,14 @@ CellPolariS/
 If you use CellPolariS in published research, please cite both the software and the accompanying manuscript. See [`CITATION.cff`](CITATION.cff) for machine-readable metadata.
 
 > Bera, S., Pendse, S., Harrell, M., Nunes, J., & Loeffler, D. (2026).
-> *CellPolariS: a user-friendly tool to quantify cell polarity at scale in fixed and living cells over time.* Manuscript in preparation.
+> *Scalable quantification of dynamic subcellular spatial organization in single cells across tissues* Under Review.
 
 ```bibtex
 @article{bera2026cellpolaris,
   author  = {Bera, Soumen and Pendse, Shalmali and Harrell, Marcus and Nunes, Jessica and Loeffler, Dirk},
-  title   = {CellPolariS: a user-friendly tool to quantify cell polarity at scale in fixed and living cells over time},
+  title   = {Scalable quantification of dynamic subcellular spatial organization in single cells across tissues},
   year    = {2026},
-  note    = {Manuscript in preparation}
+  note    = {Under Review}
 }
 ```
 
