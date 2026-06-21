@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a problem with CellPolariS
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem and the exact error message (a screenshot is fine).
+    validations:
+      required: true
+  - type: dropdown
+    id: panel
+    attributes:
+      label: Which panel/tab?
+      options:
+        - Setup
+        - Files
+        - Segment
+        - Morphology
+        - Polarity
+        - Visualize
+        - Cluster
+        - Not panel-specific
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you click, in what order, just before the error?
+      placeholder: |
+        1. Open the Segment tab
+        2. Choose method ...
+        3. Click ...
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      placeholder: "Windows 11 / macOS 14 / Ubuntu 22.04"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install CellPolariS?
+      options:
+        - conda (environment.yml)
+        - pip (requirements.txt)
+        - packaged build (.exe)
+        - other
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "Output of: python --version"

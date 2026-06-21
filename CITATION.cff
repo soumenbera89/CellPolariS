@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use CellPolariS, please cite both the software and the accompanying manuscript."
+title: "Scalable quantification of dynamic subcellular spatial organization in single cells across tissues"
+abstract: >-
+  Quantifying cell polarity—a vital cellular process required for cell migration, fate decisions, and tissue organization that is often altered in disease—remains challenging because cells vary in size, shape, marker expression, and change dynamically over time. Existing approaches, developed for specific situations, do not work reliably with other cells and discard spatial information by reducing marker distribution to a single number. Here, we present CellPolariS, the first tool capable of quantifying polarity in any fixed or living cell type. Unlike other approaches, CellPolariS uses spatial marker distribution to derive polarity vectors that encode marker direction, magnitude, and concentration, making it more sensitive and robust regardless of cell size, shape, or marker expression. Benchmarking and quantifying many thousands of cells from diverse organisms, including invertebrates and primary cells, enabled us to create the first tissue-wide quantification of polarity, discovering that polarity is dynamic, cell-type-dependent, and changes throughout the cell cycle.
+
+type: software
+version: "0.1-beta"
+date-released: "2026-05-01"
+license: MIT
+repository-code: "https://github.com/<soumenbera89>/CellPolariS"
+# doi: "10.5281/zenodo.20404095"   # 
+keywords:
+  - cell polarity
+  - microscopy
+  - image analysis
+  - fluorescence
+  - segmentation
+  - live-cell imaging
+  - quantitative biology
+authors:
+  - family-names: Bera
+    given-names: Soumen
+    affiliation: "St. Jude Children's Research Hospital, Memphis, TN, USA"
+  - family-names: Pendse
+    given-names: Shalmali
+    affiliation: "St. Jude Children's Research Hospital, Memphis, TN, USA"
+  - family-names: Harrell
+    given-names: Marcus
+    affiliation: "St. Jude Children's Research Hospital, Memphis, TN, USA"
+  - family-names: Nunes
+    given-names: Jessica
+    affiliation: "St. Jude Children's Research Hospital, Memphis, TN, USA"
+  - family-names: Loeffler
+    given-names: Dirk
+    affiliation: "St. Jude Children's Research Hospital, Memphis, TN, USA"
+preferred-citation:
+  type: article
+  title: "Scalable quantification of dynamic subcellular spatial organization in single cells across tissues"
+  year: 2026
+  notes: "Manuscript Submitted"
+  authors:
+    - family-names: Bera
+      given-names: Soumen
+    - family-names: Pendse
+      given-names: Shalmali
+    - family-names: Harrell
+      given-names: Marcus
+    - family-names: Nunes
+      given-names: Jessica
+    - family-names: Loeffler
+      given-names: Dirk

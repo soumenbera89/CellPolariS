@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: User Guide
+    url: https://github.com/<soumenbera89>/CellPolariS/blob/main/CELLPOLARIS_USER_GUIDE.md
+    about: The full manual covers every tab, the output schema, and a glossary.

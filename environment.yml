@@ -1,0 +1,21 @@
+name: cellpolaris
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11.9
+  - pip=25.1
+  - numpy=2.3.5
+  - pandas=2.2.3
+  - scipy=1.17.0
+  - scikit-image=0.26.0
+  - tifffile=2026.4.11
+  - matplotlib=3.10.8
+  - pillow=12.2.0
+  - openpyxl=3.1.5
+  - pip:
+      - opencv-python==4.13.0.92
+      - PyQt6==6.7.1
+      # Optional segmentation backends. Pin and enable in the deployment image when used.
+      # - cellpose==4.0.6
+      # - stardist==0.9.1
+      # - torch==2.10.0
