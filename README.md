@@ -49,7 +49,7 @@ CellPolariS is developed by the [Loeffler Lab](https://www.stjude.org/) at St. J
  ┌──────────────────────────────────────────────────────────────────────────┐
  │                          CellPolariS Pipeline                              │
  │                                                                            │
- │   Setup → Files → Segment → Morphology → Polarity → Visualize → Cluster    │
+ │   Setup → Files → Segment → Morphology → Polarity quantification → Visulization (Polarity Vectors) → Visulization Uni- multipolar cells using Clustering    │
  │                                                                            │
  │   one input folder  ────────►  one Analysis_YYMMDD_HHMM/ workspace         │
  └──────────────────────────────────────────────────────────────────────────┘
@@ -78,7 +78,7 @@ CellPolariS is developed by the [Loeffler Lab](https://www.stjude.org/) at St. J
 | --- | --- | --- |
 | Operating system | Windows 10/11, macOS 12+, Ubuntu 20.04+ | same |
 | Python | 3.10 | 3.11 |
-| Memory | 8 GB | 16 GB or more for large datasets |
+| Memory | 4 GB | 16 GB or more for large datasets |
 | GPU | none (classical segmentation) | CUDA-capable NVIDIA GPU (about 10× faster Cellpose/StarDist) |
 
 ---
