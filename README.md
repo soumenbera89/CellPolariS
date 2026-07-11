@@ -46,13 +46,13 @@ CellPolariS is developed by the [Loeffler Lab](https://www.stjude.org/) at St. J
 <div align="center">
 
 ```
- ┌────────────────────────────────────────────────────────────────────────        ┐
- │                          CellPolariS Pipeline                                                                                                               │
- │                                                                                                                                                             │
- │   Setup → Files → Segment → Morphology → Polarity quantification → Visulization (Polarity Vectors) → Visulization Uni- multipolar cells using Clustering    │
- │                                                                                                                                                             │
- │   one input folder  ────────►  one Analysis_YYMMDD_HHMM/ workspace                                                                                          │
- └─────────────────────────────────────────────────────────────────────────                                                                                   ─┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                             CellPolariS Pipeline                               │
+│                                                                                │
+│   Setup → Files → Segment → Morphology → Polarity → Visualize → Cluster        │
+│                                                                                │
+│   one input folder  ──────►  one Analysis_YYMMDD_HHMM/ workspace               │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 </div>
@@ -66,7 +66,7 @@ CellPolariS is developed by the [Loeffler Lab](https://www.stjude.org/) at St. J
 - Multiple segmentation backends: CellposeSAM, Cellpose (cyto3, cyto2, nuclei), and StarDist for deep learning, plus classical methods (Otsu, manual threshold, watershed) for users without a GPU. You can also load masks generated elsewhere (ImageJ, Cellpose CLI, and so on).
 - A test-then-run segmentation mode. Tune parameters on a five-image preview in a few seconds, check the overlays, and commit to a full run only once you are satisfied.
 - Quantitative polarity scoring using multipole decomposition, wedge profiling, and hemisphere scoring. Results are exported as per-cell CSVs that include both publication-friendly aliases (such as `Polarity_Score`) and the verbatim source columns, so existing analysis scripts keep working.
-- Visualization and clustering: density plots, per-condition figures, and unsupervised clustering of cells by their polarity signature.
+- Visualization of polarity vectors and of uni- and multipolar cells using clustering: intensity distribution vs. angle, density plot of one vs. two poles, and special quantification and visualization of uni- and multipolar cells using unsupervised clustering.
 - A reproducible workspace. Each run lives in a single `Analysis_YYMMDD_HHMM/` folder, and outputs are written next to your data rather than into the program folder.
 - Built-in help, with more than 35 in-app topics and a full [User Guide](CELLPOLARIS_USER_GUIDE.md).
 
@@ -144,12 +144,12 @@ pip install -r requirements-ml.txt
 You can run your first analysis in about five minutes.
 
 1. **Setup** — browse to the folder with your raw TIFFs, choose *Fixed Cell* or *Live Cell*, and click *Next*.
-2. **Files organization** — in most cases you can just click *Run File Organization*, for renames your files in standard format then *Next*.
+2. **Files organization** — in most cases you can just click *Run File Organization*, which renames your files into the standard format, then click *Next*.
 3. **Segment** — pick a method (start with **CellposeSAM** if it is installed, otherwise **Auto Threshold**), fill in the channel names, and click **🔬 Test Segmentation** (about five seconds). If the outlines look good, click **▶ Run Segmentation**. If not, adjust a slider and test again.
-4. **Morphology correction** — click *Run Morphology Correction*, to make any morphology cell into circular form or *Skip* if you are move to any correction.
-5. **Polarity quantification** — click *Run Polarity*. to quntify all polarity metric. Your output CSVs are written to the output folder.
-6. **Visualize**  — Per cell wise polarity vector (Angle Vs Intensity) around 360 degree angle.
-7. **Special Visualize**  — Visulization and classification Uni-multipolar cells using clustering
+4. **Morphology correction** — click *Run Morphology Correction* to transform each cell into a circular form, or click *Skip* if you do not need correction.
+5. **Polarity quantification** — click *Run Polarity* to quantify all polarity metrics. Your output CSVs are written to the output folder.
+6. **Visualize** — view the per-cell polarity vector (angle vs. intensity) around the full 360-degree range.
+7. **Special Visualize** — visualize and classify uni- and multipolar cells using clustering.
 
 > [!IMPORTANT]
 > Always click **🔬 Test Segmentation** before **▶ Run Segmentation**. It segments five images in seconds, which lets you tune parameters without committing to a full run.
@@ -198,13 +198,13 @@ There is a ready-made Slurm submission script in [`scripts/slurm_cellpolaris.sh`
 
 | # | Tab | What it does |
 | --- | --- | --- |
-| 1 | **Setup** | Pick the input folder and analysis mode (Fixed vs Live). |
+| 1 | **Setup** | Pick the input folder and analysis mode (Fixed vs. Live). |
 | 2 | **Files** | Rename and organize raw TIFFs into the standard layout. |
 | 3 | **Segment** | Cellpose, StarDist, or classical segmentation, with QC overlays and single-click cell removal. |
-| 4 | **Morphology** | Optional (recomended) circular-transform correction. |
+| 4 | **Morphology** | Optional (recommended) circular-transform correction. |
 | 5 | **Polarity** | Quantify polarity per cell and export CSVs. |
-| 6 | **Visualize** | Per cell wise polarity vector (Angle Vs Intensity) around 360 degree angle. |
-| 7 | **Cluster** | Visulization and classification Uni-multipolar cells using clustering. |
+| 6 | **Visualize** | Per-cell polarity vector (angle vs. intensity) around the full 360-degree range. |
+| 7 | **Cluster** | Visualize and classify uni- and multipolar cells using clustering. |
 
 ---
 
