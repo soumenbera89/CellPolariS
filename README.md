@@ -11,7 +11,7 @@ A desktop application for quantifying cell polarity from fluorescence microscopy
 [![PyQt6](https://img.shields.io/badge/GUI-PyQt6-41cd52.svg)](https://pypi.org/project/PyQt6/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20HPC-lightgrey.svg)](#installation)
 [![DOI](https://img.shields.io/badge/DOI-pending-orange.svg)](https://zenodo.org/)
-[![Version](https://img.shields.io/badge/version-0.1.4-informational.svg)](RELEASE_NOTES.md)
+[![Version](https://img.shields.io/badge/version-0.1-informational.svg)](RELEASE_NOTES.md)
 
 [Overview](#overview) · [Installation](#installation) · [Quick Start](#quick-start) · [HPC](#running-on-an-hpc-cluster) · [Workflow](#the-cellpolaris-workflow) · [Documentation](#documentation) · [Citation](#citation)
 
@@ -229,7 +229,7 @@ If you use CellPolariS in published research, please cite both the software and 
   author  = {Bera, Soumen and Pendse, Shalmali and Harrell, Marcus and Nunes, Jessica and Loeffler, Dirk},
   title   = {Scalable quantification of dynamic subcellular spatial organization in single cells across tissues},
   year    = {2026},
-  note    = {Under review}
+  note    = {Under review, preprint: Research Square (https://www.researchsquare.com/article/rs-9916651/v1)}
 }
 ```
 
