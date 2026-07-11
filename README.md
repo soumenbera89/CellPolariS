@@ -47,12 +47,12 @@ CellPolariS is developed by the [Loeffler Lab](https://www.stjude.org/) at St. J
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                                                     CellPolariS Pipeline                     │
+│                                        CellPolariS Pipeline                                                  │
 │                                                                                                              │
 │   Setup → Files → Segment → Morphology → Polarity quantification → Visualization (Polarity Vectors)
-      → Visualization Uni- multipolar cells using Clustering   │
+                  → Visualization Uni- multipolar cells using Clustering   │
 │                                                                                                              │
-│   one input folder  ────────►  one Analysis_YYMMDD_HHMM/ workspace                                           │
+│          one input folder  ────────►  one Analysis_YYMMDD_HHMM/ workspace                                    │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
