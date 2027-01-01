@@ -32,3 +32,15 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Python packaging and tests
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Files written by the examples
+polarity.csv
+polarity.png
+my_demo/

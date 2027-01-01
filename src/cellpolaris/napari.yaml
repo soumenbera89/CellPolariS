@@ -1,0 +1,19 @@
+name: cellpolaris
+display_name: CellPolariS
+visibility: public
+categories: ["Measurement", "Visualization"]
+contributions:
+  commands:
+    - id: cellpolaris.polarity_widget
+      python_name: cellpolaris._napari:PolarityWidget
+      title: Measure cell polarity
+    - id: cellpolaris.sample_cells
+      python_name: cellpolaris._napari:sample_cells
+      title: Load synthetic polarised cells
+  widgets:
+    - command: cellpolaris.polarity_widget
+      display_name: Polarity
+  sample_data:
+    - command: cellpolaris.sample_cells
+      key: polarized_cells
+      display_name: Polarised cells (synthetic)
