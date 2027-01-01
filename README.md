@@ -1,257 +1,197 @@
-<div align="center">
+<h1 align="center">CellPolariS</h1>
+<p align="center"><b>Cell Polarity at Scale</b><br>
+Quantify cell polarity in fixed and living cells, from one cell to hundreds of thousands.</p>
 
-# CellPolariS
+<p align="center">
+  <a href="https://github.com/soumenbera89/CellPolariS/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/soumenbera89/CellPolariS/actions/workflows/tests.yml/badge.svg"></a>
+  <img alt="Python 3.10 to 3.13" src="https://img.shields.io/badge/python-3.10%20to%203.13-3776AB?logo=python&logoColor=white">
+  <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555555">
+  <img alt="napari plugin" src="https://img.shields.io/badge/napari-plugin-80D1FF">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2EA44F"></a>
+</p>
 
-### Cell Polarity at Scale
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#what-the-numbers-mean">The numbers</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="#citation">Citation</a>
+</p>
 
-A desktop application for quantifying cell polarity from fluorescence microscopy images, in fixed and living cells, over time.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview_dark.png">
+    <img alt="CellPolariS: each cell is divided into angle sectors, the marker intensity around the cell gives a polarity vector, and this is done automatically for thousands of cells" src="docs/images/overview_light.png" width="100%">
+  </picture>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![PyQt6](https://img.shields.io/badge/GUI-PyQt6-41cd52.svg)](https://pypi.org/project/PyQt6/)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20HPC-lightgrey.svg)](#installation)
-[![DOI](https://img.shields.io/badge/DOI-pending-orange.svg)](https://zenodo.org/)
-[![Version](https://img.shields.io/badge/version-0.1-informational.svg)](RELEASE_NOTES.md)
+CellPolariS measures **where** a fluorescent marker sits in a cell, **how strongly** it is
+concentrated on one side, and **how many poles** a cell has. It needs no programming, works
+for cells of any size and shape, and runs on a laptop, a workstation or a cluster.
 
-[Overview](#overview) · [Installation](#installation) · [Quick Start](#quick-start) · [HPC](#running-on-an-hpc-cluster) · [Workflow](#the-cellpolaris-workflow) · [Documentation](#documentation) · [Citation](#citation)
+- **Reads the whole spatial distribution.** Each cell gets a polarity vector (direction,
+  strength and width), not just one number.
+- **Works for any shape.** An optional shape correction maps every cell onto a circle, so
+  round, elongated and irregular cells can be compared.
+- **One, two or more poles.** Unipolar, bipolar and multipolar cells are detected and
+  grouped by clustering.
+- **Fixed and living cells.** Snapshots and time-lapse movies use the same workflow.
+- **Built for scale.** Tested with several hundred thousand cells per experiment.
 
-</div>
+## Three ways to use it
 
----
+| | For | Start with |
+|---|---|---|
+| **Desktop application** | The complete workflow, no code: files, segmentation, shape correction, polarity, plots, clustering | `cellpolaris` |
+| **napari plugin** | Measuring cells you already segmented in [napari](https://napari.org), with arrows on the image | `Plugins > CellPolariS > Polarity` |
+| **Python and command line** | Scripts, notebooks and clusters | `cellpolaris.measure_polarity(image, labels)` |
 
-## Overview
-
-CellPolariS is an image-analysis tool for quantifying cell polarity in fixed and living cells at scale. It requires no programming.
-
-What makes CellPolariS distinctive:
-
-- It is more sensitive and more reliable than existing methods, which we show through systematic head-to-head comparison.
-- It works across complex, varied morphologies, including neurons and natural killer cells.
-- It scales to several hundred thousand cells, roughly a 1000× increase in throughput over existing tools.
-- It introduces a new polarity analysis approach that, for the first time, quantitatively detects cells with one, two, or more poles.
-- It is the first tool able to quantify cell polarity dynamics in single cells over time.
-
-A single workflow handles two kinds of experiments:
-
-| Experiment type | What it looks like | Mode |
-| --- | --- | --- |
-| **Fixed cell** | Cells fixed at a single time point; one image per cell | `Fixed Cell` |
-| **Live cell / time-lapse** | The same cell imaged repeatedly over time (`_T001_`, `_T002_`, …) | `Live Cell` |
-
-CellPolariS is developed by the [Loeffler Lab](https://www.stjude.org/) at St. Jude Children's Research Hospital. The application guides you through a seven-stage pipeline, and every run is written into one standard workspace folder so that any stage can be re-run later without breaking the stages that follow it.
-
-> [!NOTE]
-> Every analysis writes into one standard `Analysis_YYMMDD_HHMM/` workspace. When you re-run a stage, the downstream stages are invalidated automatically, so your results stay internally consistent.
-
-<div align="center">
-
-```
-┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                        CellPolariS Pipeline                                                  │
-│                                                                                                              │
-│   Setup → Files → Segment → Morphology → Polarity quantification → Visualization (Polarity Vectors)
-                  → Visualization Uni- multipolar cells using Clustering                                       │
-│                                                                                                              │
-│          one input folder  ────────►  one Analysis_YYMMDD_HHMM/ workspace                                    │
-└──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-```
-
-</div>
-
----
-
-## Key features
-
-- A guided seven-stage pipeline (Setup, File Organization, Segmentation, Morphology, Polarity, Visualization, Clustering), each with its own tab. Results pass automatically from one stage to the next, so you never have to copy file paths by hand.
-- Fixed and live-cell analysis in one application. You set the mode once in Setup and it propagates everywhere, including time-resolved polarity tracking for time-lapse data.
-- Multiple segmentation backends: CellposeSAM, Cellpose (cyto3, cyto2, nuclei), and StarDist for deep learning, plus classical methods (Otsu, manual threshold, watershed) for users without a GPU. You can also load masks generated elsewhere (ImageJ, Cellpose CLI, and so on).
-- A test-then-run segmentation mode. Tune parameters on a five-image preview in a few seconds, check the overlays, and commit to a full run only once you are satisfied.
-- Quantitative polarity scoring using multipole decomposition, wedge profiling, and hemisphere scoring. Results are exported as per-cell CSVs that include both publication-friendly aliases (such as `Polarity_Score`) and the verbatim source columns, so existing analysis scripts keep working.
-- Visualization of polarity vectors and of uni- and multipolar cells using clustering: intensity distribution vs. angle, density plot of one vs. two poles, and special quantification and visualization of uni- and multipolar cells using unsupervised clustering.
-- A reproducible workspace. Each run lives in a single `Analysis_YYMMDD_HHMM/` folder, and outputs are written next to your data rather than into the program folder.
-- Built-in help, with more than 35 in-app topics and a full [User Guide](CELLPOLARIS_USER_GUIDE.md).
-
----
-
-## System requirements
-
-| Item | Minimum | Recommended |
-| --- | --- | --- |
-| Operating system | Windows 10/11, macOS 12+, Ubuntu 20.04+ | same |
-| Python | 3.10 | 3.11 |
-| Memory | 4 GB | 16 GB or more for large datasets |
-| GPU | none (classical segmentation) | CUDA-capable NVIDIA GPU (about 10× faster Cellpose/StarDist) |
-
----
+All three use the same calculation.
 
 ## Installation
 
-CellPolariS runs anywhere Python and Qt run: your laptop, a lab workstation, or a shared HPC node. Pick one of the methods below.
-
-### Option A — Conda (recommended)
-
-Conda resolves the scientific stack (NumPy, SciPy, scikit-image, Qt) cleanly across platforms.
+CellPolariS runs on **Windows, macOS and Linux** with Python 3.10 to 3.13.
+If you do not have Python yet, install [Miniforge](https://conda-forge.org/download/) first
+(free, no administrator rights needed). Then open a terminal (on Windows: *Miniforge Prompt*):
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/soumenbera89/CellPolariS.git
-cd CellPolariS
-
-# 2. Create and activate the environment (one-time)
-conda env create -f environment.yml
+conda create -n cellpolaris python=3.12 -y
 conda activate cellpolaris
-
-# 3. Launch
-python cellpolaris_gui.py
+pip install "cellpolaris[napari] @ https://github.com/soumenbera89/CellPolariS/archive/refs/heads/main.zip"
 ```
 
-### Option B — pip + virtual environment
+Check that everything works (no window is opened, it takes a few seconds):
 
 ```bash
-git clone https://github.com/soumenbera89/CellPolariS.git
-cd CellPolariS
-
-python -m venv .venv
-# Linux / macOS:
-source .venv/bin/activate
-# Windows (PowerShell):
-# .venv\Scripts\Activate.ps1
-
-pip install -r requirements.txt
-python cellpolaris_gui.py
+cellpolaris check
 ```
 
-### Optional — GPU / deep-learning segmentation backends
+<details>
+<summary>Other ways to install, GPU segmentation, Linux libraries</summary>
 
-The core install covers classical segmentation and all of the downstream analysis. If you want to generate masks with Cellpose or StarDist, install the extras. A CUDA-capable GPU helps but is not required.
+- **Without napari:** leave out `[napari]`.
+- **From a copy of this repository:** `git clone https://github.com/soumenbera89/CellPolariS.git`, then `pip install "./CellPolariS[napari]"`.
+- **Deep-learning segmentation (optional):** `pip install "cellpolaris[cellpose]"` adds Cellpose and PyTorch. Classical segmentation and masks from other programs work without it. A graphics card makes Cellpose about 10 times faster but is not required.
+- **Linux:** Qt needs a few system libraries. On Ubuntu or Debian: `sudo apt install libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0`.
+
+More detail and solutions for common problems: [docs/installation.md](docs/installation.md).
+</details>
+
+## Quick start
+
+### Desktop application
 
 ```bash
-pip install -r requirements-ml.txt
+cellpolaris demo my_demo      # writes a small synthetic experiment into the folder my_demo
+cellpolaris                   # opens the application
 ```
 
-> [!TIP]
-> Match your PyTorch build to your CUDA toolkit using the official selector at <https://pytorch.org/get-started/locally/>. A CPU-only build works, but it is much slower for deep-learning segmentation.
-
-### Verifying your install
-
-1. Launch CellPolariS with `python cellpolaris_gui.py`.
-2. In **Setup**, point the input directory at a folder of TIFFs.
-3. Open each tab in turn (Files, Segment, Morphology, Polarity, Visualize, Cluster). If every panel loads without an error, your install is healthy.
-
----
-
-## Quick Start
-
-You can run your first analysis in about five minutes.
-
-1. **Setup** — browse to the folder with your raw TIFFs, choose *Fixed Cell* or *Live Cell*, and click *Next*.
-2. **Files organization** — in most cases you can just click *Run File Organization*, which renames your files into the standard format, then click *Next*.
-3. **Segment** — pick a method (start with **CellposeSAM** if it is installed, otherwise **Auto Threshold**), fill in the channel names, and click **🔬 Test Segmentation** (about five seconds). If the outlines look good, click **▶ Run Segmentation**. If not, adjust a slider and test again.
-4. **Morphology correction** — click *Run Morphology Correction* to transform each cell into a circular form, or click *Skip* if you do not need correction.
-5. **Polarity quantification** — click *Run Polarity* to quantify all polarity metrics. Your output CSVs are written to the output folder.
-6. **Visualize** — view the per-cell polarity vector (angle vs. intensity) around the full 360-degree range.
-7. **Special Visualize** — visualize and classify uni- and multipolar cells using clustering.
-
-> [!IMPORTANT]
-> Always click **🔬 Test Segmentation** before **▶ Run Segmentation**. It segments five images in seconds, which lets you tune parameters without committing to a full run.
-
-The full [User Guide](CELLPOLARIS_USER_GUIDE.md) documents every option, the output-file schema, and a glossary.
-
----
-
-## Running on an HPC cluster
-
-CellPolariS is a Qt application, so on a remote cluster you need a way to display its window. Two approaches work well.
-
-### 1. Interactive session over X11 / VNC
-
-Most clusters offer remote desktops through a portal such as Open OnDemand, VNC, or X11 forwarding. Once you have a forwarded display, the steps match a local install:
-
-```bash
-# Load the cluster's conda/module system, then:
-conda env create -f environment.yml      # one-time
-conda activate cellpolaris
-
-# Request an interactive node (Slurm example) and forward the display
-salloc --partition=gpu --gres=gpu:1 --cpus-per-task=8 --mem=32G --time=04:00:00
-# (with SSH X11 forwarding: connect using `ssh -X` / `ssh -Y`)
-
-python cellpolaris_gui.py
-```
-
-### 2. Headless / offscreen rendering
-
-To run the Qt stack on a node that has no display (for verification, smoke tests, or scripted figure export), use Qt's offscreen platform plugin:
-
-```bash
-export QT_QPA_PLATFORM=offscreen
-python cellpolaris_gui.py
-```
-
-There is a ready-made Slurm submission script in [`scripts/slurm_cellpolaris.sh`](scripts/slurm_cellpolaris.sh). Adjust the partition, account, and resource lines for your site.
-
-> [!NOTE]
-> CellPolariS contains no network code, and it writes outputs only into the input and output directories you choose. It is safe to run on air-gapped or policy-restricted compute nodes.
-
----
-
-## The CellPolariS workflow
+Choose the folder in **Setup**, then follow the tabs from left to right:
 
 | # | Tab | What it does |
-| --- | --- | --- |
-| 1 | **Setup** | Pick the input folder and analysis mode (Fixed vs. Live). |
-| 2 | **Files** | Rename and organize raw TIFFs into the standard layout. |
-| 3 | **Segment** | Cellpose, StarDist, or classical segmentation, with QC overlays and single-click cell removal. |
-| 4 | **Morphology** | Optional (recommended) circular-transform correction. |
-| 5 | **Polarity** | Quantify polarity per cell and export CSVs. |
-| 6 | **Visualize** | Per-cell polarity vector (angle vs. intensity) around the full 360-degree range. |
-| 7 | **Cluster** | Visualize and classify uni- and multipolar cells using clustering. |
+|---|---|---|
+| 1 | Setup | Input folder, output folder, fixed or live cells |
+| 2 | Files | Brings file names into one standard pattern |
+| 3 | Segment | Finds the cells: Cellpose, StarDist, classical thresholds, or your own masks |
+| 4 | Morphology | Optional shape correction: maps each cell onto a circle |
+| 5 | Polarity | Polarity scores and direction for every cell, as CSV tables |
+| 6 | Visualize | Intensity against angle for every cell, density of one against two poles |
+| 7 | Cluster | Groups cells into unipolar, bipolar and multipolar |
 
----
+> [!IMPORTANT]
+> Always press **Test Segmentation** before **Run Segmentation**. Every later step depends on the masks.
+
+Every run is written into one `Analysis_YYMMDD_HHMM` folder next to your results, so any
+step can be repeated later. The application contains a full manual (**Help**), also here:
+[User guide](src/cellpolaris/app/CELLPOLARIS_USER_GUIDE.md).
+
+<p align="center"><img alt="The CellPolariS desktop application" src="docs/images/desktop_app.png" width="85%"></p>
+
+### napari
+
+```bash
+cellpolaris napari            # opens napari with the CellPolariS panel and synthetic sample cells
+```
+
+Or inside napari: `File > Open Sample > CellPolariS`, then `Plugins > CellPolariS > Polarity`.
+Choose the image of your marker and a Labels layer, and press **Measure polarity**.
+Each cell gets an arrow that points to its pole; the scores appear in a table that can be
+saved, and in the status bar when the mouse is over a cell.
+
+<p align="center"><img alt="CellPolariS in napari: one arrow per cell and a table of scores" src="docs/images/napari_plugin.png" width="85%"></p>
+
+### Python
+
+```python
+import cellpolaris
+
+marker, nuclei, labels, truth = cellpolaris.synthetic_cells()   # or your own image and label image
+table = cellpolaris.measure_polarity(marker, labels)
+print(table[["label", "R1_NORMALISED_percent", "R1_RAW_percent", "direction_deg"]].head())
+```
+
+Without a window, for example on a cluster:
+
+```bash
+cellpolaris measure marker.tif labels.tif -o polarity.csv
+```
+
+## What the numbers mean
+
+| Column | Question it answers |
+|---|---|
+| `R1_NORMALISED_percent` | **Is the signal one-sided?** Divided by the intensity range of the cell, so it does not depend on brightness. |
+| `R1_RAW_percent` | **How strong is the one-sided signal?** Not divided, so it follows the brightness of the cell. |
+| `R2_..._percent` | The same for two opposite poles. |
+| `direction_deg` | Where the signal points: 0° = right, 90° = down, 180° = left, 270° = up (image coordinates). |
+
+100 % is a reference cell in which one half is bright and the other half is dark.
+The two R1 scores answer different questions. Always say which one you report.
+In the tables of the desktop application they are called `R1_percent` in
+`Polarity_Summary_normalized.csv` (R1 NORMALISED) and `R_1st_norm_percent` in
+`Polarity_Summary_1st_Normalization.csv` (R1 RAW). See [docs/python_api.md](docs/python_api.md).
 
 ## Documentation
 
-- [User Guide](CELLPOLARIS_USER_GUIDE.md) — the complete manual: every tab, the output-file schema, tips, and a glossary.
-- [Quick Start](QUICKSTART.md) — the fastest path to a first run, plus notes on the packaged build.
-- [Release Notes](RELEASE_NOTES.md) — the full changelog.
-- In-app help — hover over or click any `?` icon for a plain-language explanation.
+| | |
+|---|---|
+| [Installation](docs/installation.md) | Windows, macOS, Linux, GPU, common problems |
+| [Quick start](docs/quickstart.md) | Your first analysis with the desktop application |
+| [User guide](src/cellpolaris/app/CELLPOLARIS_USER_GUIDE.md) | Every tab, every output file, tips and glossary |
+| [napari plugin](docs/napari.md) | Measuring labelled cells in napari |
+| [Python and command line](docs/python_api.md) | Functions, columns, examples |
+| [Clusters (HPC)](docs/hpc.md) | Running without a display, Slurm example |
+| [Changelog](CHANGELOG.md) | What changed in each version |
 
----
+## Tested
+
+Every change is tested automatically on Windows, macOS and Linux with Python 3.10 to 3.13
+([workflow](.github/workflows/tests.yml)). The tests check that the scores equal reference
+values of the validated calculation, that the application opens with all its pages, that
+segmentation, shape correction and polarity run one after the other on a synthetic
+experiment, and that the napari plugin and the command line work. Run them yourself with `pip install "cellpolaris[test]"` and `pytest`.
 
 ## Citation
 
-If you use CellPolariS in published research, please cite both the software and the accompanying manuscript. Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
+If you use CellPolariS, please cite the paper and the software ([CITATION.cff](CITATION.cff)):
 
-> Bera, S., Pendse, S., Harrell, M., Nunes, J., & Loeffler, D. (2026).
-> *Scalable quantification of dynamic subcellular spatial organization in single cells across tissues.* Under review.
+> Bera, S., Pendse, S., Harrell, M., Nunes, J., & Loeffler, D. (2026). Scalable quantification of dynamic subcellular spatial organization in single cells across tissues. *Under review.* Preprint: [Research Square](https://www.researchsquare.com/article/rs-9916651/v1).
 
 ```bibtex
 @article{bera2026cellpolaris,
-  author  = {Bera, Soumen and Pendse, Shalmali and Harrell, Marcus and Nunes, Jessica and Loeffler, Dirk},
-  title   = {Scalable quantification of dynamic subcellular spatial organization in single cells across tissues},
-  year    = {2026},
-  note    = {Under review, preprint: Research Square (https://www.researchsquare.com/article/rs-9916651/v1)}
+  author = {Bera, Soumen and Pendse, Shalmali and Harrell, Marcus and Nunes, Jessica and Loeffler, Dirk},
+  title  = {Scalable quantification of dynamic subcellular spatial organization in single cells across tissues},
+  year   = {2026},
+  note   = {Under review. Preprint: Research Square, https://www.researchsquare.com/article/rs-9916651/v1}
 }
 ```
 
-**Affiliations**
+## Contributing and help
 
-1. Department of Hematology, St. Jude Children's Research Hospital, Memphis, TN 38105, USA
-2. Comprehensive Cancer Center, St. Jude Children's Research Hospital, Memphis, TN, USA
-3. Department of Pathology and Laboratory Medicine, The University of Tennessee, Memphis, TN 38163, USA
-
----
-
-## Contributing
-
-Contributions, bug reports, and feature requests are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) and open an issue using the provided templates.
+Questions, bug reports and ideas are welcome: please open an
+[issue](https://github.com/soumenbera89/CellPolariS/issues). For code contributions see
+[CONTRIBUTING](.github/CONTRIBUTING.md).
 
 ## License
 
-CellPolariS is released under the [MIT License](LICENSE).
-
----
-
-<div align="center">
-<sub>Developed by the Loeffler Lab · St. Jude Children's Research Hospital</sub>
-</div>
+[MIT](LICENSE). Developed by the Loeffler Lab, St. Jude Children's Research Hospital, Memphis, TN, USA.

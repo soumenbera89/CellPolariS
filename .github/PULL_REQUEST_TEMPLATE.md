@@ -12,7 +12,8 @@
 ## Checklist
 
 - [ ] Output CSV column names are unchanged (or new columns added, none renamed)
-- [ ] `CELLPOLARIS_USER_GUIDE.md` updated if behavior/outputs changed
-- [ ] `RELEASE_NOTES.md` updated
-- [ ] App still imports headlessly: `QT_QPA_PLATFORM=offscreen python -c "import cellpolaris_gui"`
+- [ ] No score changes for the same input (or the change is explained here and in `CHANGELOG.md`)
+- [ ] User guide updated if behaviour or outputs changed
+- [ ] `CHANGELOG.md` updated
+- [ ] `pytest` passes
 - [ ] Changes are focused (one logical change)

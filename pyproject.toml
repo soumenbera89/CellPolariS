@@ -1,0 +1,97 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cellpolaris"
+dynamic = ["version"]
+description = "CellPolariS: quantify cell polarity at scale in fixed and living cells. Desktop application, napari plugin and Python library."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Soumen Bera" },
+    { name = "Shalmali Pendse" },
+    { name = "Marcus Harrell" },
+    { name = "Jessica Nunes" },
+    { name = "Dirk Loeffler" },
+]
+keywords = ["cell polarity", "microscopy", "bioimage analysis", "fluorescence", "segmentation", "live-cell imaging", "napari"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: napari",
+    "Intended Audience :: Science/Research",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<3",
+    "scipy>=1.11",
+    "scikit-image>=0.22",
+    "tifffile>=2024.1.1",
+    "imagecodecs>=2024.1.1",
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+    "openpyxl>=3.1",
+    "opencv-python-headless>=4.9,<5",
+    "PyQt6>=6.6,<6.8",
+    "fastcluster>=1.2",
+]
+
+[project.optional-dependencies]
+napari = ["napari[pyqt6]>=0.5"]
+cellpose = ["cellpose>=3.0"]
+stardist = ["stardist>=0.9", "csbdeep>=0.7", "tensorflow>=2.12"]
+all = ["cellpolaris[napari,cellpose]"]
+test = ["pytest>=7", "pytest-qt>=4.2"]
+dev = ["cellpolaris[napari,test]", "ruff", "build", "npe2"]
+
+[project.urls]
+Homepage = "https://github.com/soumenbera89/CellPolariS"
+Documentation = "https://github.com/soumenbera89/CellPolariS/tree/main/docs"
+Issues = "https://github.com/soumenbera89/CellPolariS/issues"
+Changelog = "https://github.com/soumenbera89/CellPolariS/blob/main/CHANGELOG.md"
+
+[project.scripts]
+cellpolaris = "cellpolaris.__main__:main"
+
+[project.gui-scripts]
+cellpolaris-gui = "cellpolaris.__main__:main"
+
+[project.entry-points."napari.manifest"]
+cellpolaris = "cellpolaris:napari.yaml"
+
+[tool.hatch.version]
+path = "src/cellpolaris/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cellpolaris"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "examples", "README.md", "LICENSE", "CHANGELOG.md", "CITATION.cff", "environment.yml"]
+exclude = ["docs/images/*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+# The desktop application modules are kept exactly as validated; only new code is linted.
+extend-exclude = ["src/cellpolaris/app", "src/cellpolaris/_stdio_guard.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]
